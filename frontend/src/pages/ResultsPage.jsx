@@ -24,14 +24,14 @@ function ResultHeader({ student }) {
   const { full_name, admission_number, class_name, section, academic_year } = student || {};
 
   return (
-    <div className="w-full bg-white border border-slate-200 rounded-xs p-4 sm:p-5 shadow-xs">
+    <div className="w-full bg-white border border-slate-200 rounded-lg p-4 sm:p-5 shadow-xs">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
         <div>
           <span className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-0.5">
             Student Name
           </span>
           <span className="font-extrabold text-slate-800 text-sm sm:text-base">
-            {full_name || '-'}
+            {full_name || '—'}
           </span>
         </div>
         <div className="pt-3 sm:pt-0 sm:pl-5">
@@ -39,7 +39,7 @@ function ResultHeader({ student }) {
             Admission Number
           </span>
           <span className="font-extrabold text-slate-800 text-sm sm:text-base font-mono">
-            {admission_number || '-'}
+            {admission_number || '—'}
           </span>
         </div>
         <div className="pt-3 lg:pt-0 lg:pl-5">
@@ -47,7 +47,7 @@ function ResultHeader({ student }) {
             Class &amp; Section
           </span>
           <span className="font-extrabold text-slate-800 text-sm sm:text-base">
-            {class_name ? `Class ${class_name} - Sec ${section || ''}` : '-'}
+            {class_name ? `Class ${class_name} - Sec ${section || ''}` : '—'}
           </span>
         </div>
         <div className="pt-3 lg:pt-0 lg:pl-5">
@@ -64,7 +64,7 @@ function ResultHeader({ student }) {
 }
 
 // Reusable Exam Type Navigation Tabs Component
-function ExamTabs({ availableExams, activeExam, onSelectExam }) {
+function ExamTabs({ availableExams = [], activeExam, onSelectExam }) {
   const EXAM_LABELS = {
     UNIT_TEST: 'Unit Test',
     QUARTERLY: 'Quarterly',
@@ -75,7 +75,7 @@ function ExamTabs({ availableExams, activeExam, onSelectExam }) {
   const allExams = ['UNIT_TEST', 'QUARTERLY', 'HALF_YEARLY', 'ANNUAL'];
 
   return (
-    <div className="w-full bg-white border border-slate-200 rounded-xs p-3 shadow-xs">
+    <div className="w-full bg-white border border-slate-200 rounded-lg p-3 shadow-xs">
       <div className="flex flex-wrap items-center gap-2">
         {allExams.map((examCode) => {
           const isActive = activeExam === examCode;
@@ -84,18 +84,22 @@ function ExamTabs({ availableExams, activeExam, onSelectExam }) {
           return (
             <button
               key={examCode}
-              onClick={() => isAvailable && onSelectExam(examCode)}
-              disabled={!isAvailable}
-              className={`flex-1 min-w-[120px] py-2 px-3 text-xs sm:text-sm font-bold rounded-xs transition-all duration-150 text-center ${
+              type="button"
+              onClick={() => onSelectExam(examCode)}
+              className={`flex-1 min-w-[120px] py-2 px-3 text-xs sm:text-sm font-bold rounded-md transition-all duration-150 text-center cursor-pointer ${
                 isActive
                   ? 'bg-blue-700 text-white shadow-xs'
                   : isAvailable
-                  ? 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200 cursor-pointer'
-                  : 'bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200 opacity-60'
+                  ? 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200'
+                  : 'bg-slate-100 text-slate-500 hover:bg-slate-200/70 border border-slate-200'
               }`}
             >
               {EXAM_LABELS[examCode] || examCode}
-              {!isAvailable && <span className="block text-[10px] font-normal text-slate-400 mt-0.5">Not Published</span>}
+              {!isAvailable && (
+                <span className={`block text-[10px] font-normal mt-0.5 ${isActive ? 'text-blue-200' : 'text-slate-400'}`}>
+                  Not Published
+                </span>
+              )}
             </button>
           );
         })}
@@ -115,7 +119,7 @@ function OfficialExamSummary({ examData }) {
   const isPass = overall_result === 'PASS';
 
   return (
-    <div className="w-full bg-white border border-slate-200 rounded-xs shadow-xs overflow-hidden">
+    <div className="w-full bg-white border border-slate-200 rounded-lg shadow-xs overflow-hidden">
       {/* Red Accent Top Border */}
       <div className="h-1 bg-red-600 w-full" />
 
@@ -133,7 +137,7 @@ function OfficialExamSummary({ examData }) {
             <span className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-0.5">
               Exam Name
             </span>
-            <span className="font-extrabold text-slate-800">{exam_title || '-'}</span>
+            <span className="font-extrabold text-slate-800">{exam_title || '—'}</span>
           </div>
           <div>
             <span className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-0.5">
@@ -145,20 +149,20 @@ function OfficialExamSummary({ examData }) {
             <span className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-0.5">
               Published Date
             </span>
-            <span className="font-extrabold text-slate-800">{published_date || '-'}</span>
+            <span className="font-extrabold text-slate-800">{published_date || '—'}</span>
           </div>
           <div>
             <span className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-0.5">
               Final Status
             </span>
             <span
-              className={`inline-block font-extrabold px-2.5 py-0.5 rounded-xs border text-xs uppercase tracking-wider ${
+              className={`inline-block font-extrabold px-2.5 py-0.5 rounded-md border text-xs uppercase tracking-wider ${
                 isPass
                   ? 'bg-green-50 text-green-700 border-green-300'
                   : 'bg-red-50 text-red-700 border-red-300'
               }`}
             >
-              {overall_result || 'N/A'} {grade ? `(${grade})` : ''}
+              {overall_result || 'N/A'} {grade && grade !== '-' ? `(${grade})` : ''}
             </span>
           </div>
         </div>
@@ -174,7 +178,7 @@ function OfficialExamSummary({ examData }) {
             </span>
             <div className="flex items-baseline gap-1">
               <span className="text-xl sm:text-2xl font-extrabold text-slate-900">
-                {display_total || `${total_marks_obtained} / ${total_maximum_marks}`}
+                {display_total || (total_marks_obtained != null && total_maximum_marks != null ? `${total_marks_obtained} / ${total_maximum_marks}` : '—')}
               </span>
             </div>
           </div>
@@ -185,10 +189,10 @@ function OfficialExamSummary({ examData }) {
             </span>
             <div className="flex items-baseline gap-2">
               <span className="text-xl sm:text-2xl font-extrabold text-blue-700">
-                {percentage}%
+                {percentage != null ? `${percentage}%` : '—'}
               </span>
-              {grade && (
-                <span className="text-xs font-bold px-2.5 py-0.5 bg-blue-50 text-blue-800 border border-blue-200 rounded-xs">
+              {grade && grade !== '-' && (
+                <span className="text-xs font-bold px-2.5 py-0.5 bg-blue-50 text-blue-800 border border-blue-200 rounded-md">
                   Grade {grade}
                 </span>
               )}
@@ -208,7 +212,7 @@ function ResultTable({ subjects, showPracticalColumn }) {
   const hasAnyPractical = showPracticalColumn && subjects.some((s) => s.has_practical);
 
   return (
-    <div className="w-full bg-white border border-slate-200 rounded-xs shadow-xs overflow-hidden">
+    <div className="w-full bg-white border border-slate-200 rounded-lg shadow-xs overflow-hidden">
       {/* Red Accent Line */}
       <div className="h-1 bg-red-600 w-full" />
 
@@ -217,8 +221,8 @@ function ResultTable({ subjects, showPracticalColumn }) {
           <h3 className="text-sm font-bold text-slate-800">Subject-Wise Result Detail</h3>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-xs sm:text-sm text-left border border-slate-200 border-collapse">
+        <div className="overflow-x-auto rounded-lg border border-slate-200">
+          <table className="w-full text-xs sm:text-sm text-left border-collapse">
             <thead>
               <tr className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200 uppercase text-[11px] tracking-wider">
                 <th className="p-3 border-r border-slate-200">Subject</th>
@@ -242,7 +246,7 @@ function ResultTable({ subjects, showPracticalColumn }) {
             </thead>
             <tbody className="divide-y divide-slate-200">
               {subjects.map((s, idx) => {
-                const isItemPass = s.result === 'PASS';
+                const isItemPass = (s.result || s.status) === 'PASS';
                 return (
                   <tr key={s.id || idx} className="hover:bg-slate-50/80 transition-colors">
                     {/* Subject Name */}
@@ -254,57 +258,63 @@ function ResultTable({ subjects, showPracticalColumn }) {
                     {hasAnyPractical ? (
                       <>
                         <td className="p-3 text-center border-r border-slate-200 text-slate-700">
-                          {s.theory?.theory_marks != null
-                            ? `${s.theory.theory_marks} / ${s.theory.theory_max_marks}`
-                            : '-'}
+                          {s.theory?.display || (s.theory?.marks != null && s.theory?.max_marks != null
+                            ? `${s.theory.marks} / ${s.theory.max_marks}`
+                            : s.marks_obtained != null && s.maximum_marks != null
+                            ? `${s.marks_obtained} / ${s.maximum_marks}`
+                            : '—')}
                         </td>
                         <td className="p-3 text-center border-r border-slate-200 text-slate-700">
-                          {s.has_practical && s.practical?.practical_marks != null
-                            ? `${s.practical.practical_marks} / ${s.practical.practical_max_marks}`
+                          {s.has_practical && (s.practical?.display || (s.practical?.marks != null && s.practical?.max_marks != null ? `${s.practical.marks} / ${s.practical.max_marks}` : null))
+                            ? (s.practical?.display || `${s.practical.marks} / ${s.practical.max_marks}`)
                             : <span className="text-slate-400 italic text-xs">N/A</span>}
                         </td>
                       </>
                     ) : (
                       <td className="p-3 text-center border-r border-slate-200 text-slate-700">
-                        {s.theory?.theory_marks != null
-                          ? `${s.theory.theory_marks} / ${s.theory.theory_max_marks}`
-                          : '-'}
+                        {s.theory?.display || (s.marks_obtained != null && s.maximum_marks != null
+                          ? `${s.marks_obtained} / ${s.maximum_marks}`
+                          : s.marks_obtained != null
+                          ? `${s.marks_obtained}`
+                          : '—')}
                       </td>
                     )}
 
                     {/* Total Obtained / Total Max */}
                     <td className="p-3 text-center font-bold text-slate-900 border-r border-slate-200">
-                      {s.display_total || `${s.total_obtained} / ${s.total_max}`}
+                      {s.display_total || s.total?.display || (s.marks_obtained != null && s.maximum_marks != null
+                        ? `${s.marks_obtained} / ${s.maximum_marks}`
+                        : '—')}
                     </td>
 
                     {/* Percentage */}
                     <td className="p-3 text-center font-semibold text-slate-800 border-r border-slate-200">
-                      {s.percentage}%
+                      {s.percentage != null ? `${s.percentage}%` : '—'}
                     </td>
 
                     {/* Grade */}
                     <td className="p-3 text-center border-r border-slate-200">
-                      <span className="font-extrabold text-blue-800 px-2 py-0.5 bg-blue-50 border border-blue-100 rounded-xs text-xs">
-                        {s.grade || '-'}
+                      <span className="font-extrabold text-blue-800 px-2 py-0.5 bg-blue-50 border border-blue-100 rounded-md text-xs">
+                        {s.grade || '—'}
                       </span>
                     </td>
 
                     {/* Result (PASS / FAIL) */}
                     <td className="p-3 text-center border-r border-slate-200">
                       <span
-                        className={`text-[11px] font-bold px-2 py-0.5 rounded-xs border uppercase tracking-wider ${
+                        className={`text-[11px] font-bold px-2 py-0.5 rounded-md border uppercase tracking-wider ${
                           isItemPass
                             ? 'bg-green-50 text-green-700 border-green-200'
                             : 'bg-red-50 text-red-700 border-red-200'
                         }`}
                       >
-                        {s.result}
+                        {s.result || s.status || '—'}
                       </span>
                     </td>
 
                     {/* Remarks */}
                     <td className="p-3 text-center text-xs text-slate-500 italic">
-                      {s.remarks || '-'}
+                      {s.remarks || '—'}
                     </td>
                   </tr>
                 );
@@ -364,11 +374,11 @@ export default function ResultsPage() {
   if (isLoading) {
     return (
       <div className="w-full space-y-5 animate-pulse">
-        <div className="h-8 bg-slate-200 rounded w-48" />
-        <div className="h-20 bg-slate-200 rounded w-full" />
-        <div className="h-12 bg-slate-200 rounded w-full" />
-        <div className="h-44 bg-slate-200 rounded w-full" />
-        <div className="h-64 bg-slate-200 rounded w-full" />
+        <div className="h-8 bg-slate-200 rounded-md w-48" />
+        <div className="h-20 bg-slate-200 rounded-lg w-full" />
+        <div className="h-12 bg-slate-200 rounded-lg w-full" />
+        <div className="h-44 bg-slate-200 rounded-lg w-full" />
+        <div className="h-64 bg-slate-200 rounded-lg w-full" />
       </div>
     );
   }
@@ -380,7 +390,7 @@ export default function ResultsPage() {
         <Alert type="error" message={error} />
         <button
           onClick={fetchResults}
-          className="px-4 py-2 text-sm font-medium bg-white border border-slate-300 rounded text-slate-700 hover:bg-slate-50 transition-colors"
+          className="px-4 py-2 text-sm font-medium bg-white border border-slate-300 rounded-md text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
         >
           Retry
         </button>
@@ -426,11 +436,11 @@ export default function ResultsPage() {
         </>
       ) : (
         /* Empty State */
-        <div className="w-full bg-white border border-slate-200 rounded-xs p-10 text-center shadow-xs">
-          <p className="text-sm font-semibold text-slate-600">
-            No published results available.
+        <div className="w-full bg-white border border-slate-200 rounded-lg p-10 text-center shadow-xs">
+          <p className="text-base font-bold text-slate-700">
+            Result Not Published
           </p>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-400 mt-1.5">
             Results for this examination have not been published by school authorities yet.
           </p>
         </div>

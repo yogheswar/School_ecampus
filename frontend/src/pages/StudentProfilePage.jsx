@@ -66,10 +66,10 @@ function ProfilePhoto({ photoUrl, fullName, admissionNumber }) {
         <img
           src={photoUrl}
           alt={fullName || 'Student'}
-          className="w-28 h-36 object-cover border border-slate-300 rounded-xs shadow-xs"
+          className="w-28 h-36 object-cover border border-slate-300 rounded-md shadow-xs"
         />
       ) : (
-        <div className="w-28 h-36 bg-blue-700 border border-slate-300 rounded-xs flex flex-col items-center justify-center text-white shadow-xs">
+        <div className="w-28 h-36 bg-blue-700 border border-slate-300 rounded-md flex flex-col items-center justify-center text-white shadow-xs">
           <span className="text-2xl font-bold tracking-wider">{initials}</span>
           <span className="text-[10px] text-blue-200 mt-1 uppercase tracking-widest">Photo</span>
         </div>
@@ -120,9 +120,9 @@ export default function StudentProfilePage() {
   if (isLoading) {
     return (
       <div className="w-full space-y-4 animate-pulse">
-        <div className="h-8 bg-slate-200 rounded w-48" />
-        <div className="h-10 bg-slate-200 rounded w-full max-w-2xl" />
-        <div className="bg-white border border-slate-200 rounded p-6 space-y-6 w-full">
+        <div className="h-8 bg-slate-200 rounded-md w-48" />
+        <div className="h-10 bg-slate-200 rounded-md w-full max-w-2xl" />
+        <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-6 w-full">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[...Array(12)].map((_, i) => (
               <div key={i} className="space-y-2">
@@ -145,7 +145,7 @@ export default function StudentProfilePage() {
         <Alert type="error" message={error} />
         <button
           onClick={fetchProfile}
-          className="px-4 py-2 text-sm font-medium bg-white border border-slate-300 rounded text-slate-700 hover:bg-slate-50 transition-colors"
+          className="px-4 py-2 text-sm font-medium bg-white border border-slate-300 rounded-md text-slate-700 hover:bg-slate-50 transition-colors"
         >
           Try Again
         </button>
@@ -176,7 +176,7 @@ export default function StudentProfilePage() {
     <div className="w-full space-y-6 text-slate-800">
 
       {/* ── Welcome / Student Identity Header ── */}
-      <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-xs relative overflow-hidden">
+      <div className="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 shadow-xs relative overflow-hidden">
         {/* Blue Top Accent Bar */}
         <div className="absolute top-0 left-0 right-0 h-1 bg-blue-600" />
 
@@ -191,13 +191,13 @@ export default function StudentProfilePage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs">
-            <span className="px-3 py-1.5 bg-blue-50 text-blue-700 font-mono font-bold rounded-lg border border-blue-100 shadow-2xs">
+            <span className="px-3 py-1.5 bg-blue-50 text-blue-700 font-mono font-bold rounded-md border border-blue-100 shadow-2xs">
               {profile.admission_number}
             </span>
-            <span className="px-3 py-1.5 bg-slate-100 text-slate-700 font-bold rounded-lg border border-slate-200">
+            <span className="px-3 py-1.5 bg-slate-100 text-slate-700 font-bold rounded-md border border-slate-200">
               Class {profile.class_name || '-'} • Sec {profile.section || '-'}
             </span>
-            <span className="px-3 py-1.5 bg-slate-100 text-slate-600 font-semibold rounded-lg border border-slate-200">
+            <span className="px-3 py-1.5 bg-slate-100 text-slate-600 font-semibold rounded-md border border-slate-200">
               AY {profile.academic_year || '2026-2027'}
             </span>
           </div>
@@ -214,7 +214,7 @@ export default function StudentProfilePage() {
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={[
-                  'px-4 py-2 text-xs sm:text-sm font-medium transition-colors rounded-xs select-none border',
+                  'px-4 py-2 text-xs sm:text-sm font-medium transition-colors rounded-md select-none border',
                   isActive
                     ? 'bg-blue-600 text-white font-semibold border-blue-600 shadow-xs'
                     : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border-slate-200',
@@ -228,7 +228,7 @@ export default function StudentProfilePage() {
       </div>
 
       {/* ── Full-Width Information Container ── */}
-      <div className="w-full bg-white border border-slate-200 rounded-xs shadow-xs overflow-hidden">
+      <div className="w-full bg-white border border-slate-200 rounded-lg shadow-xs overflow-hidden">
         
         {/* Thin Red Accent Top Border */}
         <div className="h-1 bg-red-600 w-full" />

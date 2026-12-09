@@ -248,11 +248,11 @@ export default function StudyMaterialsPage() {
         <div className="space-y-4">
 
           {/* 1. Header Box Container */}
-          <div className="bg-white border-2 border-slate-200 rounded-xl p-5 sm:p-6 shadow-xs">
+          <div className="bg-white border-2 border-slate-200 rounded-lg p-5 sm:p-6 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-2.5 h-6 bg-blue-600 rounded-xs" />
+                  <div className="w-2.5 h-6 bg-blue-600 rounded" />
                   <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                     Study Materials
                   </h1>
@@ -265,10 +265,10 @@ export default function StudyMaterialsPage() {
               {/* Student Class Info Badge */}
               {studentInfo && (
                 <div className="flex items-center gap-2 self-start sm:self-auto shrink-0 pl-5 sm:pl-0">
-                  <span className="px-3 py-1 bg-blue-50 text-blue-700 border border-blue-200 rounded-lg text-xs font-bold shadow-2xs">
+                  <span className="px-3 py-1 bg-blue-50 text-blue-700 border border-blue-200 rounded-md text-xs font-bold shadow-2xs">
                     Class {studentInfo.class_name}-{studentInfo.section}
                   </span>
-                  <span className="px-3 py-1 bg-slate-50 text-slate-600 border border-slate-200 rounded-lg text-xs font-medium">
+                  <span className="px-3 py-1 bg-slate-50 text-slate-600 border border-slate-200 rounded-md text-xs font-medium">
                     {studentInfo.academic_year}
                   </span>
                 </div>
@@ -277,7 +277,7 @@ export default function StudyMaterialsPage() {
           </div>
 
           {/* 2. Search Box Container */}
-          <div className="bg-white border-2 border-slate-200 rounded-xl p-3 shadow-xs">
+          <div className="bg-white border-2 border-slate-200 rounded-lg p-3 shadow-xs">
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -289,7 +289,7 @@ export default function StudyMaterialsPage() {
                 placeholder="Search subjects by name or code..."
                 value={subjectSearch}
                 onChange={(e) => setSubjectSearch(e.target.value)}
-                className="w-full pl-10 pr-8 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition-colors"
+                className="w-full pl-10 pr-8 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-md placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition-colors"
               />
               {subjectSearch && (
                 <button
@@ -308,11 +308,11 @@ export default function StudyMaterialsPage() {
           {isLoadingSubjects && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="bg-white border-2 border-slate-200 rounded-xl p-5 space-y-3 animate-pulse shadow-xs">
-                  <div className="w-10 h-10 bg-slate-100 rounded-lg" />
-                  <div className="h-4 bg-slate-200 rounded w-3/4" />
+                <div key={i} className="bg-white border-2 border-slate-200 rounded-lg p-5 space-y-3 animate-pulse shadow-xs">
+                  <div className="w-10 h-10 bg-slate-100 rounded-md" />
+                  <div className="h-4 bg-slate-200 rounded-md w-3/4" />
                   <div className="h-3 bg-slate-100 rounded w-full" />
-                  <div className="h-6 bg-slate-50 rounded mt-2" />
+                  <div className="h-6 bg-slate-50 rounded-md mt-2" />
                 </div>
               ))}
             </div>
@@ -320,11 +320,11 @@ export default function StudyMaterialsPage() {
 
           {/* Error State */}
           {!isLoadingSubjects && subjectsError && (
-            <div className="bg-white border-2 border-slate-200 rounded-xl p-5 shadow-xs space-y-3 max-w-md">
+            <div className="bg-white border-2 border-slate-200 rounded-lg p-5 shadow-xs space-y-3 max-w-md">
               <Alert type="error" message={subjectsError} />
               <button
                 onClick={fetchSubjects}
-                className="px-3.5 py-1.5 text-xs font-bold bg-white border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 shadow-xs"
+                className="px-3.5 py-1.5 text-xs font-bold bg-white border border-slate-300 rounded-md text-slate-700 hover:bg-slate-50 shadow-xs"
               >
                 Retry
               </button>
@@ -333,7 +333,7 @@ export default function StudyMaterialsPage() {
 
           {/* Empty State */}
           {!isLoadingSubjects && !subjectsError && filteredSubjects.length === 0 && (
-            <div className="bg-white border-2 border-slate-200 rounded-xl p-8 text-center shadow-xs">
+            <div className="bg-white border-2 border-slate-200 rounded-lg p-8 text-center shadow-xs">
               <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-2">
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
@@ -353,7 +353,7 @@ export default function StudyMaterialsPage() {
                 <article
                   key={sub.id}
                   onClick={() => handleSelectSubject(sub.id)}
-                  className="bg-white border-2 border-slate-200 hover:border-blue-500 rounded-xl cursor-pointer
+                  className="bg-white border-2 border-slate-200 hover:border-blue-500 rounded-lg cursor-pointer
                              p-5 shadow-xs hover:shadow-md transition-all duration-150
                              flex flex-col justify-between group relative overflow-hidden"
                   role="button"
@@ -372,7 +372,7 @@ export default function StudyMaterialsPage() {
                         <SubjectIcon name={sub.name} icon={sub.icon} />
                       </div>
                       {sub.code && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 bg-slate-100 text-slate-600 border border-slate-200 rounded uppercase">
+                        <span className="text-[10px] font-bold px-2 py-0.5 bg-slate-100 text-slate-600 border border-slate-200 rounded-md uppercase">
                           {sub.code}
                         </span>
                       )}
@@ -390,7 +390,7 @@ export default function StudyMaterialsPage() {
 
                     {/* Lab Sessions Pill */}
                     {sub.has_lab_sessions && (
-                      <div className="inline-flex items-center gap-1.5 text-[10px] font-bold text-purple-700 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded">
+                      <div className="inline-flex items-center gap-1.5 text-[10px] font-bold text-purple-700 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded-md">
                         <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
                         </svg>
@@ -422,10 +422,10 @@ export default function StudyMaterialsPage() {
         <div className="space-y-4">
 
           {/* 1. Navigation Back Button & Info Bar Box */}
-          <div className="bg-white border-2 border-slate-200 rounded-xl p-3.5 shadow-xs flex items-center justify-between gap-3">
+          <div className="bg-white border-2 border-slate-200 rounded-lg p-3.5 shadow-xs flex items-center justify-between gap-3">
             <button
               onClick={handleBackToSubjects}
-              className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 hover:text-blue-700 bg-slate-50 hover:bg-slate-100 border border-slate-300 px-3.5 py-1.5 rounded-lg transition-colors shadow-2xs"
+              className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 hover:text-blue-700 bg-slate-50 hover:bg-slate-100 border border-slate-300 px-3.5 py-1.5 rounded-md transition-colors shadow-2xs"
             >
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -442,7 +442,7 @@ export default function StudyMaterialsPage() {
 
           {/* 2. Subject Header Card Container */}
           {subjectDetail && (
-            <div className="bg-white border-2 border-slate-200 rounded-xl p-5 sm:p-6 shadow-xs space-y-3">
+            <div className="bg-white border-2 border-slate-200 rounded-lg p-5 sm:p-6 shadow-xs space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-lg bg-blue-700 text-white flex items-center justify-center shrink-0 shadow-2xs">
@@ -454,7 +454,7 @@ export default function StudyMaterialsPage() {
                         {subjectDetail.name}
                       </h1>
                       {subjectDetail.code && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-200 rounded">
+                        <span className="text-[10px] font-bold px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-200 rounded-md">
                           {subjectDetail.code}
                         </span>
                       )}
@@ -475,12 +475,12 @@ export default function StudyMaterialsPage() {
           )}
 
           {/* 3. Category Navigation Tabs Box Container */}
-          <div className="bg-white border-2 border-slate-200 rounded-xl p-2.5 shadow-xs">
+          <div className="bg-white border-2 border-slate-200 rounded-lg p-2.5 shadow-xs">
             <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-0.5 sm:pb-0">
               {/* All tab */}
               <button
                 onClick={() => setActiveCategory('ALL')}
-                className={`px-3 py-1.5 text-xs font-bold rounded-lg shrink-0 transition-all ${
+                className={`px-3 py-1.5 text-xs font-bold rounded-md shrink-0 transition-all ${
                   activeCategory === 'ALL'
                     ? CATEGORY_STYLES.ALL.activeTab
                     : CATEGORY_STYLES.ALL.inactiveTab
@@ -498,7 +498,7 @@ export default function StudyMaterialsPage() {
                   <button
                     key={cat.code}
                     onClick={() => setActiveCategory(cat.code)}
-                    className={`px-3 py-1.5 text-xs font-bold rounded-lg shrink-0 transition-all inline-flex items-center gap-1.5 ${
+                    className={`px-3 py-1.5 text-xs font-bold rounded-md shrink-0 transition-all inline-flex items-center gap-1.5 ${
                       isActive ? conf.activeTab : conf.inactiveTab
                     }`}
                   >
@@ -522,7 +522,7 @@ export default function StudyMaterialsPage() {
           </div>
 
           {/* 4. Search Box Container */}
-          <div className="bg-white border-2 border-slate-200 rounded-xl p-2.5 shadow-xs">
+          <div className="bg-white border-2 border-slate-200 rounded-lg p-2.5 shadow-xs">
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -534,7 +534,7 @@ export default function StudyMaterialsPage() {
                 placeholder="Search topics, chapters, question papers, formulas..."
                 value={materialSearch}
                 onChange={(e) => setMaterialSearch(e.target.value)}
-                className="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition-colors"
+                className="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-md placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition-colors"
               />
               {materialSearch && (
                 <button
@@ -553,12 +553,12 @@ export default function StudyMaterialsPage() {
           {isLoadingDetail && (
             <div className="space-y-3">
               {Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="bg-white border-2 border-slate-200 rounded-xl p-5 space-y-2.5 animate-pulse shadow-xs">
+                <div key={i} className="bg-white border-2 border-slate-200 rounded-lg p-5 space-y-2.5 animate-pulse shadow-xs">
                   <div className="flex gap-2">
-                    <div className="h-4 bg-slate-200 rounded w-24" />
-                    <div className="h-4 bg-slate-100 rounded w-32" />
+                    <div className="h-4 bg-slate-200 rounded-md w-24" />
+                    <div className="h-4 bg-slate-100 rounded-md w-32" />
                   </div>
-                  <div className="h-4 bg-slate-200 rounded w-2/3" />
+                  <div className="h-4 bg-slate-200 rounded-md w-2/3" />
                   <div className="h-3 bg-slate-100 rounded w-full" />
                 </div>
               ))}
@@ -567,11 +567,11 @@ export default function StudyMaterialsPage() {
 
           {/* Error State */}
           {!isLoadingDetail && detailError && (
-            <div className="bg-white border-2 border-slate-200 rounded-xl p-5 shadow-xs space-y-3 max-w-md">
+            <div className="bg-white border-2 border-slate-200 rounded-lg p-5 shadow-xs space-y-3 max-w-md">
               <Alert type="error" message={detailError} />
               <button
                 onClick={() => fetchSubjectDetail(selectedSubjectId, activeCategory, materialSearch)}
-                className="px-3.5 py-1.5 text-xs font-bold bg-white border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 shadow-xs"
+                className="px-3.5 py-1.5 text-xs font-bold bg-white border border-slate-300 rounded-md text-slate-700 hover:bg-slate-50 shadow-xs"
               >
                 Retry
               </button>
@@ -580,7 +580,7 @@ export default function StudyMaterialsPage() {
 
           {/* Empty Materials State */}
           {!isLoadingDetail && !detailError && subjectDetail?.materials?.length === 0 && (
-            <div className="bg-white border-2 border-slate-200 rounded-xl p-8 text-center shadow-xs">
+            <div className="bg-white border-2 border-slate-200 rounded-lg p-8 text-center shadow-xs">
               <div className="w-10 h-10 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-2">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -604,17 +604,17 @@ export default function StudyMaterialsPage() {
                 return (
                   <article
                     key={mat.id}
-                    className="bg-white border-2 border-slate-200 hover:border-slate-300 rounded-xl p-5 shadow-xs transition-all duration-150 space-y-3"
+                    className="bg-white border-2 border-slate-200 hover:border-slate-300 rounded-lg p-5 shadow-xs transition-all duration-150 space-y-3"
                   >
                     {/* Badge Row (Category, Chapter, Date) */}
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className={`text-[10px] font-extrabold px-2.5 py-0.5 border rounded uppercase tracking-wider ${conf.badge}`}>
+                        <span className={`text-[10px] font-extrabold px-2.5 py-0.5 border rounded-md uppercase tracking-wider ${conf.badge}`}>
                           {mat.category_display || mat.category}
                         </span>
 
                         {mat.chapter_or_unit && (
-                          <span className="text-[11px] font-semibold text-slate-600 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded">
+                          <span className="text-[11px] font-semibold text-slate-600 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md">
                             {mat.chapter_or_unit}
                           </span>
                         )}
@@ -658,7 +658,7 @@ export default function StudyMaterialsPage() {
                             href={mat.file_attachment_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold bg-blue-700 hover:bg-blue-800 text-white rounded-lg shadow-2xs transition-colors"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold bg-blue-700 hover:bg-blue-800 text-white rounded-md shadow-2xs transition-colors"
                           >
                             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                               <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -678,7 +678,7 @@ export default function StudyMaterialsPage() {
                             href={mat.external_link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-2xs transition-colors"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white rounded-md shadow-2xs transition-colors"
                           >
                             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                               <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />

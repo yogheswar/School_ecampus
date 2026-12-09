@@ -14,6 +14,8 @@
 
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import { useNotifications } from '../context/NotificationContext';
+import { schoolBranding } from '../config/schoolBranding';
 
 const NAV_ITEMS = [
   {
@@ -81,22 +83,13 @@ const NAV_ITEMS = [
   },
 ];
 
-const BOTTOM_ITEMS = [
-  {
-    label: 'Settings',
-    to: '/student/settings',
-    icon: (
-      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-      </svg>
-    ),
-    comingSoon: true,
-  },
-];
 
 // NavItem Helper Component
-function NavItem({ item, isCollapsed, onClick }) {
+function NavItem({ item, isCollapsed, onClick, unreadCount = 0 }) {
+  const isNotifications = item.to === '/student/notifications';
+  const hasUnread = isNotifications && unreadCount > 0;
+  const badgeText = unreadCount > 99 ? '99+' : unreadCount;
+
   return (
     <NavLink
       to={item.to}
@@ -104,20 +97,39 @@ function NavItem({ item, isCollapsed, onClick }) {
       title={item.label}
       className={({ isActive }) =>
         [
-          'flex items-center gap-3 px-3 py-2.5 rounded text-sm font-medium transition-colors duration-150',
+          'relative flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors duration-150',
           isCollapsed ? 'justify-center px-2' : '',
           isActive && !item.comingSoon
-            ? 'bg-blue-700 text-white'
+            ? 'bg-blue-700 text-white shadow-xs'
             : item.comingSoon
             ? 'text-slate-600 cursor-not-allowed opacity-60'
             : 'text-slate-400 hover:bg-slate-800 hover:text-slate-100',
         ].join(' ')
       }
     >
-      {item.icon}
+      <div className="relative flex items-center justify-center shrink-0">
+        {item.icon}
+        {isCollapsed && hasUnread && (
+          <span
+            className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-blue-500 rounded-full ring-2 ring-[#0f172a]"
+            title={`${badgeText} unread notifications`}
+          />
+        )}
+      </div>
+
       {!isCollapsed && <span className="truncate">{item.label}</span>}
+
+      {!isCollapsed && hasUnread && (
+        <span
+          className="ml-auto text-[11px] font-bold text-white bg-blue-600 px-1.5 py-0.5 rounded-full min-w-[20px] text-center shadow-2xs leading-none"
+          title={`${badgeText} unread notifications`}
+        >
+          {badgeText}
+        </span>
+      )}
+
       {!isCollapsed && item.comingSoon && (
-        <span className="ml-auto text-[10px] font-semibold uppercase tracking-wide text-slate-600 bg-slate-800 px-1.5 py-0.5 rounded">
+        <span className="ml-auto text-[10px] font-semibold uppercase tracking-wide text-slate-600 bg-slate-800 px-1.5 py-0.5 rounded-md">
           Soon
         </span>
       )}
@@ -127,6 +139,7 @@ function NavItem({ item, isCollapsed, onClick }) {
 
 export default function Sidebar({ isOpen, isCollapsed, onClose }) {
   const { user, logout } = useAuth();
+  const { unreadCount } = useNotifications();
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -136,17 +149,22 @@ export default function Sidebar({ isOpen, isCollapsed, onClose }) {
 
   const sidebarContent = (
     <div className="flex flex-col h-full bg-[#0f172a] border-r border-slate-800 transition-all duration-200">
-      {/* Logo */}
+      {/* Logo / School Branding */}
       <div className={`flex items-center gap-3 px-4 h-14 border-b border-slate-800 shrink-0 ${isCollapsed ? 'justify-center px-2' : ''}`}>
-        <div className="w-7 h-7 bg-blue-600 rounded flex items-center justify-center shrink-0">
-          <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-            <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-          </svg>
+        {/* School logo — scales cleanly in both collapsed and expanded states */}
+        <div className="w-7 h-7 rounded-lg bg-white flex items-center justify-center shrink-0 overflow-hidden shadow">
+          <img
+            src={schoolBranding.logo}
+            alt={`${schoolBranding.schoolName} logo`}
+            className="w-full h-full object-contain p-0.5"
+            loading="eager"
+          />
         </div>
         {!isCollapsed && (
           <div>
-            <p className="text-white font-bold text-sm">E-Campus</p>
+            <p className="text-white font-bold text-xs leading-tight truncate max-w-[140px]">
+              Crescent Castle
+            </p>
             <p className="text-slate-500 text-[10px] uppercase tracking-widest font-medium">
               Student Portal
             </p>
@@ -157,21 +175,23 @@ export default function Sidebar({ isOpen, isCollapsed, onClose }) {
       {/* Navigation */}
       <nav className="flex-1 overflow-y-auto px-2 sm:px-3 py-4 space-y-1">
         {NAV_ITEMS.map((item) => (
-          <NavItem key={item.to} item={item} isCollapsed={isCollapsed} onClick={onClose} />
+          <NavItem
+            key={item.to}
+            item={item}
+            isCollapsed={isCollapsed}
+            onClick={onClose}
+            unreadCount={unreadCount}
+          />
         ))}
       </nav>
 
       {/* Bottom section */}
       <div className="px-2 sm:px-3 pb-3 space-y-1 border-t border-slate-800 pt-3">
-        {BOTTOM_ITEMS.map((item) => (
-          <NavItem key={item.to} item={item} isCollapsed={isCollapsed} onClick={onClose} />
-        ))}
-
         {/* Logout */}
         <button
           onClick={handleLogout}
           title="Logout"
-          className={`w-full flex items-center gap-3 px-3 py-2 rounded text-sm font-medium text-slate-400 hover:bg-slate-800 hover:text-red-400 transition-colors duration-150 ${
+          className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-400 hover:bg-slate-800 hover:text-red-400 transition-colors duration-150 ${
             isCollapsed ? 'justify-center px-2' : ''
           }`}
         >
@@ -184,7 +204,7 @@ export default function Sidebar({ isOpen, isCollapsed, onClose }) {
 
       {/* User info chip */}
       {user && (
-        <div className={`mx-2 sm:mx-3 mb-4 p-2.5 bg-slate-800 rounded border border-slate-700 ${isCollapsed ? 'flex justify-center p-2' : ''}`}>
+        <div className={`mx-2 sm:mx-3 mb-4 p-2.5 bg-slate-800 rounded-lg border border-slate-700 ${isCollapsed ? 'flex justify-center p-2' : ''}`}>
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-full bg-blue-700 flex items-center justify-center shrink-0">
               <span className="text-white text-xs font-bold">

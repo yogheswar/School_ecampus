@@ -62,7 +62,7 @@ export default function Alert({ type = 'error', message, className = '' }) {
     <div
       role="alert"
       className={[
-        'flex items-start gap-2.5 rounded px-3.5 py-3 text-sm',
+        'flex items-start gap-2.5 rounded-lg px-3.5 py-3 text-sm',
         container,
         className,
       ].join(' ')}

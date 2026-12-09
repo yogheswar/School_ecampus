@@ -155,6 +155,7 @@ class UserMeSerializer(serializers.ModelSerializer):
             "email",
             "role",
             "is_active",
+            "last_login",
             "date_joined",
             "student_profile",
         ]
@@ -231,3 +232,56 @@ class LogoutSerializer(serializers.Serializer):
         required=True,
         error_messages={"required": "Refresh token is required for logout."},
     )
+
+
+# ---------------------------------------------------------------------------
+# Change Password serializer
+# ---------------------------------------------------------------------------
+class ChangePasswordSerializer(serializers.Serializer):
+    current_password = serializers.CharField(
+        required=True,
+        write_only=True,
+        style={"input_type": "password"},
+        error_messages={
+            "required": "Current password is required.",
+            "blank": "Current password cannot be blank.",
+        },
+    )
+    new_password = serializers.CharField(
+        required=True,
+        write_only=True,
+        min_length=6,
+        style={"input_type": "password"},
+        error_messages={
+            "required": "New password is required.",
+            "blank": "New password cannot be blank.",
+            "min_length": "New password must be at least 6 characters long.",
+        },
+    )
+    confirm_new_password = serializers.CharField(
+        required=True,
+        write_only=True,
+        style={"input_type": "password"},
+        error_messages={
+            "required": "Please confirm your new password.",
+            "blank": "Please confirm your new password.",
+        },
+    )
+
+    def validate(self, attrs):
+        user = self.context.get("request").user
+        current_password = attrs.get("current_password")
+        new_password = attrs.get("new_password")
+        confirm_new_password = attrs.get("confirm_new_password")
+
+        if not user.check_password(current_password):
+            raise serializers.ValidationError({"current_password": "Current password is incorrect."})
+
+        if new_password != confirm_new_password:
+            raise serializers.ValidationError({"confirm_new_password": "New password and confirmation do not match."})
+
+        if current_password == new_password:
+            raise serializers.ValidationError({"new_password": "New password cannot be the same as the current password."})
+
+        return attrs
+

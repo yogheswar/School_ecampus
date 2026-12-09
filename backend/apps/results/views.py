@@ -1,4 +1,3 @@
-from collections import defaultdict
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -19,27 +18,23 @@ def is_practical_eligible_class(class_name):
         return False
     cn = str(class_name).upper().strip()
     high_school_classes = {"9", "10", "11", "12", "IX", "X", "XI", "XII"}
-    
-    # Check if exact match or contains token
+
     if cn in high_school_classes:
         return True
-        
+
     for token in cn.replace("-", " ").replace("_", " ").split():
         if token in high_school_classes:
             return True
-            
+
     return False
 
 
 class StudentResultsView(APIView):
     """
-    GET /api/results/me/
+    GET /api/results/me/ or GET /api/results/
     Returns published academic results for the currently authenticated student
     grouped by examination type (UNIT_TEST, QUARTERLY, HALF_YEARLY, ANNUAL).
-
-    Class-Level Practical Rule:
-      - Classes 9 to 12 (IX-XII): show_practical_column = True
-      - Classes LKG to 8th (I-VIII): show_practical_column = False (practical column hidden)
+    Supports ?exam_type= query parameter filtering.
     """
 
     permission_classes = [IsAuthenticated, IsStudent]
@@ -58,10 +53,15 @@ class StudentResultsView(APIView):
 
         show_practical_column = is_practical_eligible_class(profile.class_name)
 
-        results = Result.objects.filter(
+        exam_type_filter = request.query_params.get("exam_type")
+
+        results_qs = Result.objects.filter(
             student=profile,
             published=True,
-        ).order_by("exam_type", "id")
+        ).prefetch_related("subjects").order_by("exam_type", "id")
+
+        if exam_type_filter:
+            results_qs = results_qs.filter(exam_type=exam_type_filter.upper())
 
         exam_types_order = [
             ("UNIT_TEST", "Unit Test"),
@@ -70,67 +70,35 @@ class StudentResultsView(APIView):
             ("ANNUAL", "Annual Examination"),
         ]
 
-        # Group results by exam_type
-        grouped_results = defaultdict(list)
-        for r in results:
-            grouped_results[r.exam_type].append(r)
-
+        # Map results by exam_type
         results_by_exam = {}
         available_exam_types = []
 
-        def compute_overall_grade(pct):
-            if pct >= 90:
-                return "A+"
-            elif pct >= 80:
-                return "A"
-            elif pct >= 70:
-                return "B+"
-            elif pct >= 60:
-                return "B"
-            elif pct >= 50:
-                return "C"
-            elif pct >= 40:
-                return "D"
-            else:
-                return "F"
-
+        # Find result for each exam type
         for code, label in exam_types_order:
-            item_list = grouped_results.get(code, [])
-            if item_list:
+            res_obj = results_qs.filter(exam_type=code).first()
+            if res_obj:
                 available_exam_types.append(code)
+                serialized = ResultDetailSerializer(res_obj).data
 
-                serialized_items = ResultDetailSerializer(item_list, many=True).data
-
-                # If class is NOT practical eligible (LKG-8th), override has_practical in serialized items
-                if not show_practical_column:
-                    for item in serialized_items:
-                        item["has_practical"] = False
-                        item["practical"] = None
-
-                total_obtained = sum(r.get_total_obtained for r in item_list)
-                total_max = sum(r.get_total_max for r in item_list)
-                overall_pct = round((total_obtained / total_max * 100), 2) if total_max > 0 else 0.0
-                all_passed = all(r.result_status == Result.ResultStatus.PASS for r in item_list)
-                overall_status = "PASS" if all_passed else "FAIL"
-                overall_grade = compute_overall_grade(overall_pct)
-
-                latest_pub = max((r.published_at for r in item_list if r.published_at), default=None)
-                pub_date_str = latest_pub.strftime("%d-%b-%Y") if latest_pub else "-"
+                # Format published_date cleanly
+                pub_date_str = res_obj.published_date.strftime("%d-%b-%Y") if res_obj.published_date else "-"
 
                 results_by_exam[code] = {
+                    "id": res_obj.id,
                     "exam_code": code,
-                    "exam_title": label,
-                    "academic_year": profile.academic_year or "2026-2027",
+                    "exam_title": res_obj.exam_name or label,
+                    "academic_year": res_obj.academic_year or profile.academic_year or "2026-2027",
                     "published_date": pub_date_str,
                     "summary": {
-                        "total_marks_obtained": round(total_obtained, 2),
-                        "total_maximum_marks": round(total_max, 2),
-                        "display_total": f"{total_obtained:g} / {total_max:g}",
-                        "percentage": overall_pct,
-                        "grade": overall_grade,
-                        "overall_result": overall_status,
+                        "total_marks_obtained": float(res_obj.total_marks_obtained),
+                        "total_maximum_marks": float(res_obj.total_maximum_marks),
+                        "display_total": res_obj.display_total,
+                        "percentage": float(res_obj.percentage),
+                        "grade": res_obj.final_grade or "-",
+                        "overall_result": res_obj.final_status,
                     },
-                    "subjects": serialized_items,
+                    "subjects": serialized["subjects"],
                 }
 
         return Response(
@@ -149,3 +117,36 @@ class StudentResultsView(APIView):
             },
             status=status.HTTP_200_OK,
         )
+
+
+class ResultDetailView(APIView):
+    """
+    GET /api/results/<id>/
+    Returns the specific examination result only if it belongs to the authenticated student.
+    Enforces strict student isolation.
+    """
+    permission_classes = [IsAuthenticated, IsStudent]
+
+    def get(self, request, pk, *args, **kwargs):
+        try:
+            profile = request.user.student_profile
+        except StudentProfile.DoesNotExist:
+            return Response(
+                {"success": False, "detail": "Student profile record not found."},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        try:
+            result_obj = Result.objects.prefetch_related("subjects").get(
+                pk=pk,
+                student=profile,
+                published=True,
+            )
+        except Result.DoesNotExist:
+            return Response(
+                {"success": False, "detail": "Examination result not found."},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        serializer = ResultDetailSerializer(result_obj)
+        return Response({"success": True, "result": serializer.data}, status=status.HTTP_200_OK)

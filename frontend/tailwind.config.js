@@ -43,9 +43,11 @@ export default {
       },
       borderRadius: {
         DEFAULT: '4px',
-        sm: '3px',
+        sm: '4px',
         md: '6px',
         lg: '8px',
+        xl: '10px',
+        '2xl': '12px',
       },
       boxShadow: {
         card: '0 1px 3px 0 rgba(0,0,0,0.06), 0 1px 2px 0 rgba(0,0,0,0.04)',

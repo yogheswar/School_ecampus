@@ -75,7 +75,7 @@ function TargetBadge({ badge }) {
   }
   return (
     <span
-      className={`inline-block text-[9px] font-bold px-1.5 py-0.5 border rounded uppercase tracking-wider ${cls}`}
+      className={`inline-block text-[9px] font-bold px-1.5 py-0.5 border rounded-md uppercase tracking-wider ${cls}`}
     >
       {label}
     </span>
@@ -116,12 +116,12 @@ function AnnouncementModal({ announcement, onClose }) {
     >
       {/* Modal panel */}
       <div
-        className="relative w-full max-w-2xl bg-white border-2 border-slate-300 rounded-xl shadow-2xl
+        className="relative w-full max-w-2xl bg-white border-2 border-slate-300 rounded-lg shadow-2xl
                    flex flex-col max-h-[85vh] overflow-hidden animate-modal-in mx-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Academic accent bar */}
-        <div className="h-1.5 bg-red-600 rounded-t-xl shrink-0" />
+        <div className="h-1.5 bg-red-600 rounded-t-lg shrink-0" />
 
         {/* Header */}
         <div className="flex items-start justify-between gap-4 px-6 sm:px-8 pt-5 pb-4 border-b border-slate-200 shrink-0">
@@ -137,7 +137,7 @@ function AnnouncementModal({ announcement, onClose }) {
           </div>
           <button
             onClick={onClose}
-            className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 hover:border-slate-300 hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors"
+            className="shrink-0 w-8 h-8 flex items-center justify-center rounded-md border border-slate-200 hover:border-slate-300 hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors"
             aria-label="Close announcement"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -206,7 +206,7 @@ function AnnouncementModal({ announcement, onClose }) {
         <div className="px-6 sm:px-8 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
           <button
             onClick={onClose}
-            className="px-6 py-2 text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-lg shadow-sm hover:shadow transition-all"
+            className="px-6 py-2 text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-md shadow-sm hover:shadow transition-all"
           >
             Close
           </button>
@@ -227,7 +227,7 @@ function AnnouncementCard({ announcement, onClick }) {
   return (
     <article
       onClick={onClick}
-      className="bg-white border-2 border-slate-200 hover:border-blue-400 rounded-xl cursor-pointer
+      className="bg-white border-2 border-slate-200 hover:border-blue-400 rounded-lg cursor-pointer
                  shadow-xs hover:shadow-md
                  transition-all duration-150 flex flex-col overflow-hidden"
       role="button"
@@ -285,14 +285,14 @@ function AnnouncementCard({ announcement, onClick }) {
 
 function SkeletonCard() {
   return (
-    <div className="bg-white border border-slate-200 rounded overflow-hidden animate-pulse">
+    <div className="bg-white border border-slate-200 rounded-lg overflow-hidden animate-pulse">
       <div className="h-0.5 bg-slate-200 w-full" />
       <div className="p-5 space-y-3">
         <div className="flex justify-between gap-2">
-          <div className="h-4 bg-slate-200 rounded w-16" />
-          <div className="h-4 bg-slate-200 rounded w-24" />
+          <div className="h-4 bg-slate-200 rounded-md w-16" />
+          <div className="h-4 bg-slate-200 rounded-md w-24" />
         </div>
-        <div className="h-5 bg-slate-200 rounded w-4/5" />
+        <div className="h-5 bg-slate-200 rounded-md w-4/5" />
         <div className="h-3 bg-slate-200 rounded w-full" />
         <div className="h-3 bg-slate-200 rounded w-full" />
         <div className="h-3 bg-slate-200 rounded w-3/4" />
@@ -411,7 +411,7 @@ export default function AnnouncementsPage() {
 
         {/* Count pill */}
         {!isLoading && !error && (
-          <div className="text-xs font-semibold text-slate-500 bg-white border border-slate-200 px-3 py-1.5 rounded shadow-xs self-start sm:self-auto">
+          <div className="text-xs font-semibold text-slate-500 bg-white border border-slate-200 px-3 py-1.5 rounded-md shadow-xs self-start sm:self-auto">
             Showing{' '}
             <span className="font-extrabold text-slate-800">{announcements.length}</span>{' '}
             of{' '}
@@ -424,7 +424,7 @@ export default function AnnouncementsPage() {
       {/* ---------------------------------------------------------------- */}
       {/* Search Bar                                                         */}
       {/* ---------------------------------------------------------------- */}
-      <div className="bg-white border border-slate-200 rounded p-3 shadow-xs">
+      <div className="bg-white border border-slate-200 rounded-lg p-3 shadow-xs">
         <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
           <div className="relative flex-1">
             <div className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none">
@@ -438,7 +438,7 @@ export default function AnnouncementsPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search announcements..."
-              className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition-colors"
+              className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-md focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600 transition-colors"
             />
             {searchTerm && (
               <button
@@ -455,7 +455,7 @@ export default function AnnouncementsPage() {
           </div>
           <button
             type="submit"
-            className="px-3 py-1.5 bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs rounded shadow-xs transition-colors"
+            className="px-3 py-1.5 bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs rounded-md shadow-xs transition-colors"
           >
             Search
           </button>
@@ -463,7 +463,7 @@ export default function AnnouncementsPage() {
             <button
               type="button"
               onClick={handleClearSearch}
-              className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded border border-slate-300 transition-colors"
+              className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-md border border-slate-300 transition-colors"
             >
               Clear
             </button>
@@ -495,7 +495,7 @@ export default function AnnouncementsPage() {
           <Alert type="error" message={error} />
           <button
             onClick={() => fetchAnnouncements(currentPage, activeSearch)}
-            className="px-3 py-1.5 text-xs font-medium bg-white border border-slate-300 rounded text-slate-700 hover:bg-slate-50 transition-colors shadow-xs"
+            className="px-3 py-1.5 text-xs font-medium bg-white border border-slate-300 rounded-md text-slate-700 hover:bg-slate-50 transition-colors shadow-xs"
           >
             Retry
           </button>
@@ -506,7 +506,7 @@ export default function AnnouncementsPage() {
       {/* Empty State                                                        */}
       {/* ---------------------------------------------------------------- */}
       {!isLoading && !error && announcements.length === 0 && (
-        <div className="bg-white border border-slate-200 rounded p-8 text-center shadow-xs">
+        <div className="bg-white border border-slate-200 rounded-lg p-8 text-center shadow-xs">
           <div className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-3">
             <svg className="w-5 h-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
@@ -540,11 +540,11 @@ export default function AnnouncementsPage() {
       {/* Pagination Controls                                                */}
       {/* ---------------------------------------------------------------- */}
       {!isLoading && !error && totalPages > 1 && (
-        <div className="bg-white border border-slate-200 rounded p-2.5 flex items-center justify-between shadow-xs text-xs">
+        <div className="bg-white border border-slate-200 rounded-lg p-2.5 flex items-center justify-between shadow-xs text-xs">
           <button
             onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
             disabled={currentPage === 1}
-            className={`px-3 py-1.5 font-bold rounded border transition-colors ${
+            className={`px-3 py-1.5 font-bold rounded-md border transition-colors ${
               currentPage === 1
                 ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
                 : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
@@ -563,7 +563,7 @@ export default function AnnouncementsPage() {
           <button
             onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
             disabled={currentPage === totalPages}
-            className={`px-3 py-1.5 font-bold rounded border transition-colors ${
+            className={`px-3 py-1.5 font-bold rounded-md border transition-colors ${
               currentPage === totalPages
                 ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
                 : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'

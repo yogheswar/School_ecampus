@@ -19,7 +19,7 @@ import Alert from '../components/ui/Alert';
 // Reusable Timetable Header Component
 function TimetableHeader({ academicYear, className, section }) {
   return (
-    <div className="w-full bg-white border border-slate-200 rounded-xs p-4 sm:p-5 shadow-xs">
+    <div className="w-full bg-white border border-slate-200 rounded-lg p-4 sm:p-5 shadow-xs">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
         <div>
           <span className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-0.5">Academic Year</span>
@@ -43,7 +43,7 @@ function TodayTimetable({ todayData }) {
   const { day_name, formatted_date, periods = [] } = todayData || {};
 
   return (
-    <div className="w-full bg-white border border-slate-200 rounded-xs shadow-xs overflow-hidden">
+    <div className="w-full bg-white border border-slate-200 rounded-lg shadow-xs overflow-hidden">
       {/* Red Accent Top Line */}
       <div className="h-1 bg-red-600 w-full" />
 
@@ -55,14 +55,14 @@ function TodayTimetable({ todayData }) {
               Today — {formatted_date || day_name || 'School Day'}
             </p>
           </div>
-          <span className="text-xs font-bold px-2 py-0.5 bg-green-50 text-green-700 border border-green-200 rounded-xs">
+          <span className="text-xs font-bold px-2 py-0.5 bg-green-50 text-green-700 border border-green-200 rounded-md">
             {periods.length} Periods Scheduled Today
           </span>
         </div>
 
         {periods.length > 0 ? (
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs sm:text-sm text-left border border-slate-200 border-collapse">
+          <div className="overflow-x-auto rounded-lg border border-slate-200">
+            <table className="w-full text-xs sm:text-sm text-left border-collapse">
               <thead>
                 <tr className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200 uppercase text-[11px] tracking-wider">
                   <th className="p-2.5 border-r border-slate-200 w-16 text-center">Period</th>
@@ -88,7 +88,7 @@ function TodayTimetable({ todayData }) {
                       {p.teacher}
                     </td>
                     <td className="p-2.5 text-center font-medium text-slate-800">
-                      <span className="inline-block bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs border border-slate-200">
+                      <span className="inline-block bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md text-xs border border-slate-200">
                         {p.room_number}
                       </span>
                     </td>
@@ -98,7 +98,7 @@ function TodayTimetable({ todayData }) {
             </table>
           </div>
         ) : (
-          <div className="p-6 text-center text-slate-500 bg-slate-50 rounded-xs border border-slate-200">
+          <div className="p-6 text-center text-slate-500 bg-slate-50 rounded-lg border border-slate-200">
             <p className="text-xs sm:text-sm font-medium">No timetable available for today.</p>
           </div>
         )}
@@ -132,7 +132,7 @@ function WeeklyTimetable({ weeklyData }) {
 
   if (!hasAnyEntry) {
     return (
-      <div className="w-full bg-white border border-slate-200 rounded-xs shadow-xs p-6 text-center">
+      <div className="w-full bg-white border border-slate-200 rounded-lg shadow-xs p-6 text-center">
         <p className="text-xs sm:text-sm text-slate-500 font-medium">
           No timetable has been published yet.
         </p>
@@ -141,14 +141,14 @@ function WeeklyTimetable({ weeklyData }) {
   }
 
   return (
-    <div className="w-full bg-white border border-slate-200 rounded-xs shadow-xs p-5 space-y-4">
+    <div className="w-full bg-white border border-slate-200 rounded-lg shadow-xs p-5 space-y-4">
       <div className="border-b border-slate-200 pb-3">
         <h2 className="text-base font-bold text-slate-800">Weekly Timetable</h2>
         <p className="text-xs text-slate-500 mt-0.5">Monday to Saturday Class Schedule Matrix</p>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full text-xs text-left border border-slate-200 border-collapse">
+      <div className="overflow-x-auto rounded-lg border border-slate-200">
+        <table className="w-full text-xs text-left border-collapse">
           <thead>
             <tr className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200 uppercase text-[11px] tracking-wider">
               <th className="p-2.5 border-r border-slate-200 w-16 text-center">Period</th>
@@ -245,10 +245,10 @@ export default function TimetablePage() {
   if (isLoading) {
     return (
       <div className="w-full space-y-5 animate-pulse">
-        <div className="h-8 bg-slate-200 rounded w-48" />
-        <div className="h-16 bg-slate-200 rounded w-full" />
-        <div className="h-48 bg-slate-200 rounded w-full" />
-        <div className="h-64 bg-slate-200 rounded w-full" />
+        <div className="h-8 bg-slate-200 rounded-md w-48" />
+        <div className="h-16 bg-slate-200 rounded-lg w-full" />
+        <div className="h-48 bg-slate-200 rounded-lg w-full" />
+        <div className="h-64 bg-slate-200 rounded-lg w-full" />
       </div>
     );
   }
@@ -260,7 +260,7 @@ export default function TimetablePage() {
         <Alert type="error" message={error} />
         <button
           onClick={fetchTimetable}
-          className="px-4 py-2 text-sm font-medium bg-white border border-slate-300 rounded text-slate-700 hover:bg-slate-50 transition-colors"
+          className="px-4 py-2 text-sm font-medium bg-white border border-slate-300 rounded-md text-slate-700 hover:bg-slate-50 transition-colors"
         >
           Retry
         </button>

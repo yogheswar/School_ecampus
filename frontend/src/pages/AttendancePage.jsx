@@ -62,14 +62,14 @@ export default function AttendancePage() {
   if (isLoading) {
     return (
       <div className="w-full space-y-5 animate-pulse">
-        <div className="h-8 bg-slate-200 rounded w-48" />
+        <div className="h-8 bg-slate-200 rounded-md w-48" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-24 bg-slate-200 rounded" />
+            <div key={i} className="h-24 bg-slate-200 rounded-lg" />
           ))}
         </div>
-        <div className="h-16 bg-slate-200 rounded w-full" />
-        <div className="h-48 bg-slate-200 rounded w-full" />
+        <div className="h-16 bg-slate-200 rounded-lg w-full" />
+        <div className="h-48 bg-slate-200 rounded-lg w-full" />
       </div>
     );
   }
@@ -83,7 +83,7 @@ export default function AttendancePage() {
         <Alert type="error" message={error} />
         <button
           onClick={fetchAttendance}
-          className="px-4 py-2 text-sm font-medium bg-white border border-slate-300 rounded text-slate-700 hover:bg-slate-50 transition-colors"
+          className="px-4 py-2 text-sm font-medium bg-white border border-slate-300 rounded-md text-slate-700 hover:bg-slate-50 transition-colors"
         >
           Try Again
         </button>
@@ -111,25 +111,25 @@ export default function AttendancePage() {
     switch (status) {
       case 'PRESENT':
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-green-50 text-green-700 border border-green-200">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-green-50 text-green-700 border border-green-200">
             P — Present
           </span>
         );
       case 'ABSENT':
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-red-50 text-red-700 border border-red-200">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-red-50 text-red-700 border border-red-200">
             A — Absent
           </span>
         );
       case 'LEAVE':
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
             L — Leave
           </span>
         );
       case 'HOLIDAY':
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200">
             H — Holiday
           </span>
         );
@@ -153,7 +153,7 @@ export default function AttendancePage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         
         {/* PRESENT DAYS */}
-        <div className="bg-white border border-slate-200 border-t-4 border-t-green-600 rounded-xs shadow-xs p-4 text-center">
+        <div className="bg-white border border-slate-200 border-t-4 border-t-green-600 rounded-lg shadow-xs p-4 text-center">
           <p className="text-xs font-bold text-green-700 uppercase tracking-wider">
             PRESENT DAYS
           </p>
@@ -163,7 +163,7 @@ export default function AttendancePage() {
         </div>
 
         {/* ABSENT DAYS */}
-        <div className="bg-white border border-slate-200 border-t-4 border-t-red-600 rounded-xs shadow-xs p-4 text-center">
+        <div className="bg-white border border-slate-200 border-t-4 border-t-red-600 rounded-lg shadow-xs p-4 text-center">
           <p className="text-xs font-bold text-red-700 uppercase tracking-wider">
             ABSENT DAYS
           </p>
@@ -173,7 +173,7 @@ export default function AttendancePage() {
         </div>
 
         {/* LEAVE DAYS */}
-        <div className="bg-white border border-slate-200 border-t-4 border-t-amber-500 rounded-xs shadow-xs p-4 text-center">
+        <div className="bg-white border border-slate-200 border-t-4 border-t-amber-500 rounded-lg shadow-xs p-4 text-center">
           <p className="text-xs font-bold text-amber-700 uppercase tracking-wider">
             LEAVE DAYS
           </p>
@@ -183,7 +183,7 @@ export default function AttendancePage() {
         </div>
 
         {/* ATTENDANCE % */}
-        <div className="bg-white border border-slate-200 border-t-4 border-t-blue-600 rounded-xs shadow-xs p-4 text-center">
+        <div className="bg-white border border-slate-200 border-t-4 border-t-blue-600 rounded-lg shadow-xs p-4 text-center">
           <p className="text-xs font-bold text-blue-700 uppercase tracking-wider">
             ATTENDANCE %
           </p>
@@ -197,7 +197,7 @@ export default function AttendancePage() {
       </div>
 
       {/* ── SECTION 2 & 3: Main Attendance Section with Red Top Border ── */}
-      <div className="w-full bg-white border border-slate-200 rounded-xs shadow-xs overflow-hidden">
+      <div className="w-full bg-white border border-slate-200 rounded-lg shadow-xs overflow-hidden">
         
         {/* Thin Red Accent Top Border */}
         <div className="h-1 bg-red-600 w-full" />
@@ -212,7 +212,7 @@ export default function AttendancePage() {
               </label>
               <select
                 id="academic-year-select"
-                className="px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-xs text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-blue-600"
+                className="px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-md text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-blue-600"
                 value={data.academic_year || ''}
                 onChange={() => {}}
               >
@@ -223,7 +223,7 @@ export default function AttendancePage() {
             </div>
 
             {/* Date Range Summary Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs sm:text-sm text-center sm:text-left bg-slate-50 p-3 border border-slate-200 rounded-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs sm:text-sm text-center sm:text-left bg-slate-50 p-3 border border-slate-200 rounded-lg">
               <div>
                 <span className="block text-[11px] font-bold text-slate-500 uppercase">Open Date</span>
                 <span className="font-semibold text-slate-800">{dateRange.opening_date || '-'}</span>
@@ -250,8 +250,8 @@ export default function AttendancePage() {
           {/* ── SECTION 4: Monthly Attendance Summary Table ── */}
           <div className="space-y-3">
             <h3 className="text-sm font-bold text-slate-800">Monthly Attendance Summary</h3>
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs sm:text-sm text-left border border-slate-200 border-collapse">
+            <div className="overflow-x-auto rounded-lg border border-slate-200">
+              <table className="w-full text-xs sm:text-sm text-left border-collapse">
                 <thead>
                   <tr className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200 uppercase text-[11px] tracking-wider">
                     <th className="p-2.5 border-r border-slate-200">Month</th>
@@ -326,7 +326,7 @@ export default function AttendancePage() {
               <button
                 onClick={() => setViewMode('daily')}
                 className={[
-                  'px-3 py-1 text-xs font-semibold rounded-xs border transition-colors',
+                  'px-3 py-1 text-xs font-semibold rounded-md border transition-colors',
                   viewMode === 'daily'
                     ? 'bg-blue-600 text-white border-blue-600'
                     : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50',
@@ -337,7 +337,7 @@ export default function AttendancePage() {
               <button
                 onClick={() => setViewMode('calendar')}
                 className={[
-                  'px-3 py-1 text-xs font-semibold rounded-xs border transition-colors',
+                  'px-3 py-1 text-xs font-semibold rounded-md border transition-colors',
                   viewMode === 'calendar'
                     ? 'bg-blue-600 text-white border-blue-600'
                     : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50',
@@ -358,7 +358,7 @@ export default function AttendancePage() {
                 <select
                   value={selectedMonth}
                   onChange={(e) => setSelectedMonth(e.target.value)}
-                  className="px-2.5 py-1 bg-white border border-slate-300 rounded-xs text-xs font-medium text-slate-700"
+                  className="px-2.5 py-1 bg-white border border-slate-300 rounded-md text-xs font-medium text-slate-700"
                 >
                   <option value="ALL">All Months</option>
                   {monthlyList.map((m, idx) => (
@@ -367,8 +367,8 @@ export default function AttendancePage() {
                 </select>
               </div>
 
-              <div className="overflow-x-auto">
-                <table className="w-full text-xs sm:text-sm text-left border border-slate-200 border-collapse">
+              <div className="overflow-x-auto rounded-lg border border-slate-200">
+                <table className="w-full text-xs sm:text-sm text-left border-collapse">
                   <thead>
                     <tr className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200 uppercase text-[11px] tracking-wider">
                       <th className="p-2.5 border-r border-slate-200 w-12 text-center">#</th>
@@ -424,10 +424,10 @@ export default function AttendancePage() {
                   });
 
                   return (
-                    <div key={mIdx} className="bg-slate-50 border border-slate-200 rounded-xs p-4 space-y-3">
+                    <div key={mIdx} className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-3">
                       <div className="flex items-center justify-between border-b border-slate-200 pb-2">
                         <span className="font-bold text-xs sm:text-sm text-slate-800">{month.month_name}</span>
-                        <span className="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 border border-blue-100 rounded-xs">
+                        <span className="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 border border-blue-100 rounded-md">
                           {month.attendance_percentage}%
                         </span>
                       </div>
@@ -449,9 +449,9 @@ export default function AttendancePage() {
                           else if (rec.status === 'HOLIDAY') { badgeBg = 'bg-slate-300 text-slate-700'; badgeText = 'H'; }
 
                           return (
-                            <div key={rec.id} className="p-1 border border-slate-200 rounded-xs bg-white flex flex-col items-center justify-center space-y-0.5">
+                            <div key={rec.id} className="p-1 border border-slate-200 rounded bg-white flex flex-col items-center justify-center space-y-0.5">
                               <span className="text-[10px] font-mono text-slate-500">{dateNum}</span>
-                              <span className={`w-4 h-4 text-[9px] font-bold rounded-xs flex items-center justify-center ${badgeBg}`}>
+                              <span className={`w-4 h-4 text-[9px] font-bold rounded flex items-center justify-center ${badgeBg}`}>
                                 {badgeText}
                               </span>
                             </div>

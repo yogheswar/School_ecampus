@@ -9,12 +9,14 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError, InvalidToken
 from rest_framework_simplejwt.views import TokenRefreshView as BaseTokenRefreshView
 
+from django.contrib.auth.models import update_last_login
 from .models import StudentProfile, Attendance, TimetableEntry
 from .serializers import (
     LoginSerializer,
     UserMeSerializer,
     LogoutSerializer,
     StudentProfileDetailSerializer,
+    ChangePasswordSerializer,
 )
 from .permissions import IsStudent
 
@@ -57,6 +59,7 @@ class LoginView(APIView):
             )
 
         user = serializer.validated_data["user"]
+        update_last_login(None, user)
         tokens = _get_tokens_for_user(user)
         user_data = UserMeSerializer(user, context={"request": request}).data
 
@@ -69,6 +72,47 @@ class LoginView(APIView):
             },
             status=status.HTTP_200_OK,
         )
+
+
+# ---------------------------------------------------------------------------
+# POST /api/auth/change-password/
+# ---------------------------------------------------------------------------
+class ChangePasswordView(APIView):
+    """
+    Change the authenticated user's password.
+    Requires current password verification and confirmation match.
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, *args, **kwargs):
+        serializer = ChangePasswordSerializer(
+            data=request.data, context={"request": request}
+        )
+
+        if not serializer.is_valid():
+            return Response(
+                {
+                    "success": False,
+                    "detail": _first_error(serializer.errors),
+                    "errors": serializer.errors,
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        user = request.user
+        new_password = serializer.validated_data["new_password"]
+        user.set_password(new_password)
+        user.save()
+
+        return Response(
+            {
+                "success": True,
+                "detail": "Password changed successfully.",
+            },
+            status=status.HTTP_200_OK,
+        )
+
 
 
 # ---------------------------------------------------------------------------
@@ -519,41 +563,21 @@ class StudentDashboardView(APIView):
 
         # 4. Latest Academic Result Summary
         latest_result_summary = None
-        results_qs = Result.objects.filter(student=profile, published=True).order_by("-id")
-        if results_qs.exists():
-            # Pick the most recent published exam type
-            latest_exam_type = results_qs.first().exam_type
-            exam_results = results_qs.filter(exam_type=latest_exam_type)
-
-            tot_obt = sum(r.get_total_obtained for r in exam_results)
-            tot_max = sum(r.get_total_max for r in exam_results)
-            pct = round((tot_obt / tot_max * 100), 2) if tot_max > 0 else 0.0
-            all_pass = all(r.result_status == Result.ResultStatus.PASS for r in exam_results)
-
-            def _get_grade(p):
-                if p >= 90: return "A+"
-                if p >= 80: return "A"
-                if p >= 70: return "B+"
-                if p >= 60: return "B"
-                if p >= 50: return "C"
-                if p >= 40: return "D"
-                return "F"
-
-            first_r = exam_results.first()
-            pub_date_str = first_r.published_at.strftime("%d-%b-%Y") if first_r.published_at else "-"
-
+        latest_res = Result.objects.filter(student=profile, published=True).order_by("-published_date", "-id").first()
+        if latest_res:
+            pub_date_str = latest_res.published_date.strftime("%d-%b-%Y") if latest_res.published_date else "-"
             latest_result_summary = {
-                "exam_code": latest_exam_type,
-                "exam_title": first_r.get_exam_type_display(),
-                "academic_year": academic_year,
+                "exam_code": latest_res.exam_type,
+                "exam_title": latest_res.exam_name or latest_res.get_exam_type_display(),
+                "academic_year": latest_res.academic_year or academic_year,
                 "published_date": pub_date_str,
-                "percentage": pct,
-                "grade": _get_grade(pct),
-                "overall_result": "PASS" if all_pass else "FAIL",
-                "display_total": f"{tot_obt:g} / {tot_max:g}",
-                "total_marks_obtained": tot_obt,
-                "total_maximum_marks": tot_max,
-                "subject_count": exam_results.count(),
+                "percentage": float(latest_res.percentage),
+                "grade": latest_res.final_grade or "-",
+                "overall_result": latest_res.final_status,
+                "display_total": latest_res.display_total,
+                "total_marks_obtained": float(latest_res.total_marks_obtained),
+                "total_maximum_marks": float(latest_res.total_maximum_marks),
+                "subject_count": latest_res.subjects.count(),
             }
 
         # 5. Recent Announcements (Targeted & Active)

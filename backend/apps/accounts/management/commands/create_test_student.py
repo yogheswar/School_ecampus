@@ -238,60 +238,61 @@ class Command(BaseCommand):
                 )
                 tt_count += 1
 
-        # Seed Result Entries for student (Theory + Practical Support)
-        from apps.results.models import Result
+        # Seed Result Entries for student (Parent Result + Child ResultSubject)
+        from apps.results.models import Result, ResultSubject
+        from datetime import date
 
-        results_data = {
-            "UNIT_TEST": [
-                # (Subject, Has_Practical, Theory_Marks, Theory_Max, Practical_Marks, Practical_Max, Remarks)
-                ("Mathematics", False, 45.0, 50.0, None, None, "Outstanding problem solving"),
-                ("Physics", True, 30.0, 35.0, 14.0, 15.0, "Good conceptual grasp"),
-                ("Chemistry", True, 32.0, 35.0, 13.0, 15.0, "Excellent practical understanding"),
-                ("English Literature", False, 42.0, 50.0, None, None, "Very good essay writing"),
-                ("Computer Science", True, 34.0, 35.0, 14.0, 15.0, "Flawless programming logic"),
-            ],
-            "QUARTERLY": [
-                ("Mathematics", False, 88.0, 100.0, None, None, "Distinction"),
-                ("Physics", True, 58.0, 70.0, 24.0, 30.0, "Very Good"),
-                ("Chemistry", True, 64.0, 70.0, 27.0, 30.0, "Top Scorer"),
-                ("English Literature", False, 80.0, 100.0, None, None, "Strong analytical skills"),
-                ("Computer Science", True, 67.0, 70.0, 28.0, 30.0, "Class Topper"),
-            ],
-            "HALF_YEARLY": [
-                ("Mathematics", False, 92.0, 100.0, None, None, "Outstanding performance"),
-                ("Physics", True, 61.0, 70.0, 24.0, 30.0, "Excellent grasp of mechanics"),
-                ("Chemistry", True, 62.0, 70.0, 27.0, 30.0, "Strong organic chemistry skills"),
-                ("English Literature", False, 83.0, 100.0, None, None, "Well structured arguments"),
-                ("Computer Science", True, 68.0, 70.0, 28.0, 30.0, "Exceptional project submission"),
-            ],
-            "ANNUAL": [
-                ("Mathematics", False, 85.0, 100.0, None, None, "School Honors"),
-                ("Physics", True, 65.0, 70.0, 27.0, 30.0, "High distinction"),
-                ("Chemistry", True, 68.0, 70.0, 26.0, 30.0, "Outstanding in theory & lab"),
-                ("English Literature", False, 86.0, 100.0, None, None, "First class performance"),
-                ("Computer Science", True, 66.0, 70.0, 29.0, 30.0, "Perfect technical execution"),
-            ],
+        results_seed_data = {
+            "UNIT_TEST": {
+                "exam_name": "Unit Test",
+                "published_date": date(2026, 7, 20),
+                "published": True,
+                "subjects": [
+                    ("Mathematics", 92.0, 100.0, "Outstanding performance"),
+                    ("Science", 88.0, 100.0, "Excellent performance"),
+                    ("English", 84.0, 100.0, "Good performance"),
+                    ("Computer Science", 96.0, 100.0, "Exceptional performance"),
+                ],
+            },
+            "HALF_YEARLY": {
+                "exam_name": "Half-Yearly Examination",
+                "published_date": date(2026, 8, 16),
+                "published": True,
+                "subjects": [
+                    ("Mathematics", 92.0, 100.0, "Outstanding performance"),
+                    ("Science", 88.0, 100.0, "Excellent performance"),
+                    ("English", 84.0, 100.0, "Good performance"),
+                    ("Computer Science", 96.0, 100.0, "Exceptional performance"),
+                ],
+            },
         }
 
         res_count = 0
-        for exam_type, subject_list in results_data.items():
-            for subj, has_prac, t_obt, t_max, p_obt, p_max, rem in subject_list:
-                Result.objects.update_or_create(
-                    student=profile,
-                    academic_year="2026-2027",
-                    exam_type=exam_type,
+        for exam_type, exam_info in results_seed_data.items():
+            result_obj, _ = Result.objects.update_or_create(
+                student=profile,
+                academic_year="2026-2027",
+                exam_type=exam_type,
+                defaults={
+                    "exam_name": exam_info["exam_name"],
+                    "published_date": exam_info["published_date"],
+                    "published": exam_info["published"],
+                },
+            )
+            # Remove existing subjects to re-seed cleanly
+            result_obj.subjects.all().delete()
+            for idx, (subj, obt, mx, rem) in enumerate(exam_info["subjects"]):
+                ResultSubject.objects.create(
+                    result=result_obj,
                     subject=subj,
-                    defaults={
-                        "has_practical": has_prac,
-                        "theory_marks": t_obt,
-                        "theory_max_marks": t_max,
-                        "practical_marks": p_obt,
-                        "practical_max_marks": p_max,
-                        "remarks": rem,
-                        "published": True,
-                    },
+                    marks_obtained=obt,
+                    maximum_marks=mx,
+                    remarks=rem,
+                    order=idx,
                 )
                 res_count += 1
+            result_obj.calculate_totals()
+            result_obj.save()
 
         # Helper to construct a valid 1-page PDF binary document
         def generate_valid_pdf(header_title, body_text):

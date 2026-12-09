@@ -156,8 +156,9 @@ def on_result_saved(sender, instance, created, **kwargs):
     ).exists()
 
     if not already_notified:
-        title = "New Academic Result Published"
-        message = f"Your {instance.subject} {instance.get_exam_type_display()} result has been published."
+        exam_title = instance.exam_name or instance.get_exam_type_display()
+        title = "New Result Published"
+        message = f"Your {exam_title} result has been published."
         destination_url = f"/student/results?exam={instance.exam_type}"
 
         Notification.objects.create(

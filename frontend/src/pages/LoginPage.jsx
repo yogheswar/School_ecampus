@@ -127,24 +127,32 @@ export default function LoginPage() {
   // -------------------------------------------------------------------------
   return (
     <AuthLayout>
-      <div className="w-full max-w-sm animate-fade-in-up">
-        {/* Card header */}
-        <div className="mb-7">
-          <h2 className="text-xl font-bold text-slate-800 mb-1">
+      <div className="w-full max-w-[400px] animate-fade-in-up">
+
+        {/* ── Card header ── */}
+        <div className="mb-6">
+          <h2 className="text-2xl font-bold text-slate-800 mb-1.5 tracking-tight">
             Sign in to your account
           </h2>
-          <p className="text-sm text-slate-500">
-            Use your admission number and password to sign in.
+          <p className="text-sm text-slate-500 leading-relaxed">
+            Use your admission number and password to access the portal.
           </p>
         </div>
 
-        {/* Login card */}
-        <div className="bg-white border border-slate-200 rounded-lg shadow-card p-6">
+        {/* ── Login card ── */}
+        <div
+          className="border border-white/80 rounded-lg shadow-lg shadow-slate-200/50 p-7"
+          style={{
+            backgroundColor: 'rgba(255, 255, 255, 0.82)',
+            backdropFilter: 'blur(8px)',
+            WebkitBackdropFilter: 'blur(8px)',
+          }}
+        >
           <form
             id="login-form"
             onSubmit={handleSubmit}
             noValidate
-            className="space-y-4"
+            className="space-y-5"
           >
             {/* API error */}
             {apiError && <Alert type="error" message={apiError} />}
@@ -191,7 +199,7 @@ export default function LoginPage() {
             />
 
             {/* Remember Me + Forgot Password */}
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between pt-0.5">
               <label
                 htmlFor="remember-me-checkbox"
                 className="flex items-center gap-2 cursor-pointer select-none"
@@ -208,7 +216,7 @@ export default function LoginPage() {
                 <span className="text-xs text-slate-600">Remember me</span>
               </label>
 
-              {/* Forgot password — UI only for Module 1 */}
+              {/* Forgot password — UI only, Module not yet implemented */}
               <button
                 type="button"
                 id="forgot-password-link"
@@ -231,8 +239,8 @@ export default function LoginPage() {
               id="login-submit-btn"
               isLoading={isLoading}
               loadingText="Signing in..."
-              className="w-full mt-2"
-              size="md"
+              className="w-full mt-1"
+              size="lg"
             >
               Sign In
             </Button>

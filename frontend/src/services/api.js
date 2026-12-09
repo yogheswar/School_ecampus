@@ -153,6 +153,19 @@ export const authApi = {
    */
   refreshToken: (refreshToken) =>
     api.post('/auth/refresh/', { refresh: refreshToken }),
+
+  /**
+   * POST /api/auth/change-password/
+   * @param {string} currentPassword
+   * @param {string} newPassword
+   * @param {string} confirmNewPassword
+   */
+  changePassword: (currentPassword, newPassword, confirmNewPassword) =>
+    api.post('/auth/change-password/', {
+      current_password: currentPassword,
+      new_password: newPassword,
+      confirm_new_password: confirmNewPassword,
+    }),
 };
 
 // ---------------------------------------------------------------------------

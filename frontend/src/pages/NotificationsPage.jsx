@@ -208,11 +208,11 @@ export default function NotificationsPage() {
       {/* ================================================================ */}
       {/* 1. Header Box Container                                           */}
       {/* ================================================================ */}
-      <div className="bg-white border-2 border-slate-200 rounded-xl p-5 sm:p-6 shadow-xs">
+      <div className="bg-white border-2 border-slate-200 rounded-lg p-5 sm:p-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2.5">
-              <div className="w-2.5 h-6 bg-blue-600 rounded-xs" />
+              <div className="w-2.5 h-6 bg-blue-600 rounded" />
               <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 Notifications
               </h1>
@@ -232,7 +232,7 @@ export default function NotificationsPage() {
             <button
               onClick={handleMarkAllAsRead}
               disabled={unreadCount === 0 || isMarkingAll}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-lg border transition-all ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-md border transition-all ${
                 unreadCount > 0
                   ? 'bg-white hover:bg-slate-50 text-slate-700 border-slate-300 shadow-2xs cursor-pointer'
                   : 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
@@ -250,12 +250,12 @@ export default function NotificationsPage() {
       {/* ================================================================ */}
       {/* 2. Filters Bar Container                                          */}
       {/* ================================================================ */}
-      <div className="bg-white border-2 border-slate-200 rounded-xl p-2.5 shadow-xs">
+      <div className="bg-white border-2 border-slate-200 rounded-lg p-2.5 shadow-xs">
         <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-0.5 sm:pb-0">
           {/* All Filter */}
           <button
             onClick={() => updateFilters(1, false, 'ALL')}
-            className={`px-3 py-1.5 text-xs font-bold rounded-lg shrink-0 transition-all ${
+            className={`px-3 py-1.5 text-xs font-bold rounded-md shrink-0 transition-all ${
               !filterUnread && typeFilter === 'ALL'
                 ? 'bg-slate-900 text-white shadow-xs'
                 : 'bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-300'
@@ -267,7 +267,7 @@ export default function NotificationsPage() {
           {/* Unread Filter */}
           <button
             onClick={() => updateFilters(1, true, 'ALL')}
-            className={`px-3 py-1.5 text-xs font-bold rounded-lg shrink-0 transition-all inline-flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 text-xs font-bold rounded-md shrink-0 transition-all inline-flex items-center gap-1.5 ${
               filterUnread
                 ? 'bg-blue-700 text-white shadow-xs'
                 : 'bg-white text-slate-600 hover:bg-blue-50 hover:text-blue-700 border border-slate-300'
@@ -289,7 +289,7 @@ export default function NotificationsPage() {
               <button
                 key={key}
                 onClick={() => updateFilters(1, false, key)}
-                className={`px-3 py-1.5 text-xs font-bold rounded-lg shrink-0 transition-all inline-flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 text-xs font-bold rounded-md shrink-0 transition-all inline-flex items-center gap-1.5 ${
                   isActive
                     ? 'bg-slate-900 text-white shadow-xs'
                     : 'bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-300'
@@ -310,13 +310,13 @@ export default function NotificationsPage() {
       {isLoading && (
         <div className="space-y-3">
           {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className="bg-white border-2 border-slate-200 rounded-xl p-5 space-y-3 animate-pulse shadow-xs">
+            <div key={i} className="bg-white border-2 border-slate-200 rounded-lg p-5 space-y-3 animate-pulse shadow-xs">
               <div className="flex items-center justify-between">
-                <div className="h-4 bg-slate-200 rounded w-24" />
-                <div className="h-3 bg-slate-100 rounded w-20" />
+                <div className="h-4 bg-slate-200 rounded-md w-24" />
+                <div className="h-3 bg-slate-100 rounded-md w-20" />
               </div>
-              <div className="h-4 bg-slate-200 rounded w-2/3" />
-              <div className="h-3 bg-slate-100 rounded w-full" />
+              <div className="h-4 bg-slate-200 rounded-md w-2/3" />
+              <div className="h-3 bg-slate-100 rounded-md w-full" />
             </div>
           ))}
         </div>
@@ -324,11 +324,11 @@ export default function NotificationsPage() {
 
       {/* Error State */}
       {!isLoading && error && (
-        <div className="bg-white border-2 border-slate-200 rounded-xl p-5 shadow-xs space-y-3 max-w-md">
+        <div className="bg-white border-2 border-slate-200 rounded-lg p-5 shadow-xs space-y-3 max-w-md">
           <Alert type="error" message={error} />
           <button
             onClick={() => fetchNotifications(currentPage, filterUnread, typeFilter)}
-            className="px-3.5 py-1.5 text-xs font-bold bg-white border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 shadow-xs"
+            className="px-3.5 py-1.5 text-xs font-bold bg-white border border-slate-300 rounded-md text-slate-700 hover:bg-slate-50 shadow-xs"
           >
             Try Again
           </button>
@@ -337,7 +337,7 @@ export default function NotificationsPage() {
 
       {/* Empty State */}
       {!isLoading && !error && notifications.length === 0 && (
-        <div className="bg-white border-2 border-slate-200 rounded-xl p-12 text-center shadow-xs">
+        <div className="bg-white border-2 border-slate-200 rounded-lg p-12 text-center shadow-xs">
           <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-3">
             <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
@@ -352,7 +352,7 @@ export default function NotificationsPage() {
           {filterUnread && (
             <button
               onClick={() => updateFilters(1, false, 'ALL')}
-              className="mt-4 px-3.5 py-1.5 text-xs font-bold bg-slate-900 text-white rounded-lg hover:bg-slate-800 shadow-2xs transition-colors"
+              className="mt-4 px-3.5 py-1.5 text-xs font-bold bg-slate-900 text-white rounded-md hover:bg-slate-800 shadow-2xs transition-colors"
             >
               View All Notifications
             </button>
@@ -371,7 +371,7 @@ export default function NotificationsPage() {
               <article
                 key={notif.id}
                 onClick={() => handleNotificationClick(notif)}
-                className={`rounded-xl p-4 sm:p-5 transition-all duration-150 cursor-pointer shadow-xs relative overflow-hidden group ${
+                className={`rounded-lg p-4 sm:p-5 transition-all duration-150 cursor-pointer shadow-xs relative overflow-hidden group ${
                   isUnread
                     ? 'bg-blue-50/30 border-2 border-blue-200 hover:border-blue-400 hover:bg-blue-50/60'
                     : 'bg-white border-2 border-slate-200 hover:border-slate-300 hover:bg-slate-50/60'
@@ -396,7 +396,7 @@ export default function NotificationsPage() {
                     {/* Top Row: Type Pill + Unread Indicator + Date */}
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
                       <div className="flex items-center gap-2">
-                        <span className={`text-[10px] font-extrabold px-2 py-0.5 border rounded uppercase tracking-wider ${conf.badgeCls}`}>
+                        <span className={`text-[10px] font-extrabold px-2 py-0.5 border rounded-md uppercase tracking-wider ${conf.badgeCls}`}>
                           {notif.notification_type_display || notif.notification_type}
                         </span>
 
@@ -448,11 +448,11 @@ export default function NotificationsPage() {
       {/* 4. Pagination Controls                                            */}
       {/* ================================================================ */}
       {!isLoading && !error && totalPages > 1 && (
-        <div className="bg-white border-2 border-slate-200 rounded-xl p-3.5 shadow-xs flex items-center justify-between">
+        <div className="bg-white border-2 border-slate-200 rounded-lg p-3.5 shadow-xs flex items-center justify-between">
           <button
             onClick={() => updateFilters(currentPage - 1, filterUnread, typeFilter)}
             disabled={currentPage <= 1}
-            className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors ${
+            className={`px-3 py-1.5 text-xs font-bold rounded-md border transition-colors ${
               currentPage > 1
                 ? 'bg-white hover:bg-slate-50 text-slate-700 border-slate-300 shadow-2xs cursor-pointer'
                 : 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
@@ -469,7 +469,7 @@ export default function NotificationsPage() {
           <button
             onClick={() => updateFilters(currentPage + 1, filterUnread, typeFilter)}
             disabled={currentPage >= totalPages}
-            className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors ${
+            className={`px-3 py-1.5 text-xs font-bold rounded-md border transition-colors ${
               currentPage < totalPages
                 ? 'bg-white hover:bg-slate-50 text-slate-700 border-slate-300 shadow-2xs cursor-pointer'
                 : 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
